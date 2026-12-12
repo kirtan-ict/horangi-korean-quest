@@ -586,7 +586,7 @@ function offReply(q){const s=q.toLowerCase(),wd=w=>({ko:w[0],roman:w[1],en:w[2]}
   if(/love/.test(s))return{reply:'I love you is 사랑해! ❤️',words:[wd(by('사랑해'))]};
   if(/who are you|your name|tiger/.test(s))return{reply:'I am Horangi! 호랑이 means tiger. Rawr! 🐯',words:[wd(by('호랑이'))]};
   const w=rnd(ALLW);return{reply:`Hmm, I don’t know that one yet! I know animals, food, colours, numbers, family, body and things. Try “How do I say cat?”. Here is a word for you: ${w[0]} (${w[2]}) ${w[3]}`,words:[wd(w)]}}
-async function ask(q){q=q.trim();if(!q)return;if(!sample){addMsg('k',q);const d=offReply(q);setTimeout(()=>{addMsg('h',d);if(d.words[0])speak(d.words[0].ko)},500);return}addMsg('k',q);const wait=addMsg('h',{reply:''});wait.innerHTML=thinking;
+async function ask(q){q=q.trim();if(!q)return;if(!sample){addMsg('k',q);const d=offReply(q);hist.push({role:'user',content:q},{role:'assistant',content:d.reply});setTimeout(()=>{addMsg('h',d);if(d.words[0])speak(d.words[0].ko)},500);return}addMsg('k',q);const wait=addMsg('h',{reply:''});wait.innerHTML=thinking;
   hist.push({role:'user',content:q});
   const convo=hist.slice(-8).map(m=>`${m.role==='user'?'Child':'Horangi'}: ${m.content}`).join('\n');
   try{const j=await askJSON(`${RULES}
